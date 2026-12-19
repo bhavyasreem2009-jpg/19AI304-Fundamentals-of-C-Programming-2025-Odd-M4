@@ -41,7 +41,82 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate(void) {
+    int dd, mm, yy;
+    int isLeap = 0;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d", &dd, &mm, &yy) != 3) {
+        printf("Date is invalid.\n");
+        return;
+    }
+
+    if (yy < 1900 || yy > 9999) {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    if (mm < 1 || mm > 12) {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    if ((yy % 4 == 0 && yy % 100 != 0) || (yy % 400 == 0)) {
+        isLeap = 1;
+    }
+
+    if (mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12) {
+        if (dd >= 1 && dd <= 31) {
+            printf("Date is valid.\n");
+        } else {
+            printf("Date is invalid.\n");
+        }
+    } else if (mm == 4 || mm == 6 || mm == 9 || mm == 11) {
+        if (dd >= 1 && dd <= 30) {
+            printf("Date is valid.\n");
+        } else {
+            printf("Date is invalid.\n");
+        }
+    } else {
+        if ((dd >= 1 && dd <= 28) || (dd == 29 && isLeap)) {
+            printf("Date is valid.\n");
+        } else {
+            printf("Date is invalid.\n");
+        }
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
 # Output:
+case 1:
+
+Enter date (DD/MM/YYYY): 29/02/2024
+
+Date is valid.
+
+case 2:
+
+Enter date (DD/MM/YYYY): 29/02/2023
+
+Date is invalid.
+
+case3:
+
+Enter date (DD/MM/YYYY): 15/06/1800
+
+Year is not valid
+
+case4:
+
+Enter date (DD/MM/YYYY): 10/13/2025
+
+Month is not valid
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +164,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int num1, int num2) {
+    if (num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+int min(int num1, int num2) {
+    if (num1 > num2) {
+        return num2;
+    } else {
+        return num1;
+    }
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    if (scanf("%d %d", &num1, &num2) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum: %d\n", maximum);
+    printf("Minimum: %d\n", minimum);
+
+    return 0;
+}
+
+
 # Output:
+Enter two numbers: 24 9
+
+Maximum: 24
+
+Minimum: 9
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +255,53 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+
+#include <stdio.h>
+
+float celtof();
+float ftocel();
+
+float celtof() {
+    float C, F;
+
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+
+    F = (C * 9.0f / 5.0f) + 32.0f;
+    return F;
+}
+
+float ftocel() {
+    float f, celsius;
+
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+
+    celsius = (f - 32.0f) * 5.0f / 9.0f;
+    return celsius;
+}
+
+int main() {
+    float fahrenheit = celtof();
+    printf("Temperature in Fahrenheit: %.2f\n", fahrenheit);
+
+    float celsius = ftocel();
+    printf("Temperature in Celsius: %.2f\n", celsius);
+
+    return 0;
+}
+
 # Output:
+
+Enter the temperature in Celsius: 25
+
+Temperature in Fahrenheit: 77.00
+
+Enter the temperature in Fahrenheit: 98.6
+
+Temperature in Celsius: 37.00
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +349,61 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n) {
+        for (i = l; i < n; i++) {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        for (i = k; i < m; i++) {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        if (k < m) {
+            for (i = n - 1; i >= l; i--) {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        if (l < n) {
+            for (i = m - 1; i >= k; i--) {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int a[R][C] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9,  10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Spiral order traversal:\n");
+    spiralPrint(R, C, a);
+
+    return 0;
+}
 # Output:
+
+Spiral order traversal:
+
+1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +438,51 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = (int)strlen(str);
+    int i;
+
+    if (len == 0) {
+        return;
+    }
+
+    str[0] = (char)toupper((unsigned char)str[0]);
+
+    for (i = 1; i <= len - 2; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = (char)toupper((unsigned char)str[i - 1]);
+            str[i + 1] = (char)toupper((unsigned char)str[i + 1]);
+        }
+    }
+
+    str[len - 1] = (char)toupper((unsigned char)str[len - 1]);
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    if (scanf("%99[^\n]", str) != 1) {
+        str[0] = '\0';
+    }
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
+
 # Output:
+
+Enter a string: hello world from c
+
+Modified string: HellO WorlD FroM C
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
